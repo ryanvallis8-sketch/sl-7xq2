@@ -14,6 +14,7 @@
    LAYOUT: setup sheet, then edge-to-edge live screen, then an end-of-live recap */
 :root{color-scheme:dark;--bg:#000;--ink:#fff;--mut:#a8a8a8;--card:#121212;--line:#262626;--red:#ff2d55;--grad:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 50%,#962fbf 75%,#4f5bd5)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;overflow:hidden}
 .scr{position:fixed;inset:0;display:none}.scr.on{display:block}
 /* setup */
@@ -32,19 +33,23 @@ label.f span{display:flex;justify-content:space-between;font-size:15px;margin-bo
 label.f b{font-weight:600;color:#fff}
 input[type=text],input[type=number]{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:#000;color:#fff;font-size:16px;padding:0 14px;outline:none}
 input:focus-visible,button:focus-visible{outline:2px solid #d62976;outline-offset:2px}
-input[type=range]{width:100%;accent-color:#d62976;height:30px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#d62976 var(--p,50%),#3a3a3a var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;margin-top:-11px;box-shadow:0 2px 6px #0008}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#3a3a3a}input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#d62976}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#000;color:#fff;font-size:15px;cursor:pointer}
 .chip.on{background:#fff;color:#000;border-color:#fff;font-weight:600}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.row{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .sw{position:relative;width:51px;height:31px;flex:none}.sw input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;border-radius:99px;background:#39393d;transition:.2s}.sw i:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:.2s}
 .sw input:checked+i{background:#34c759}.sw input:checked+i:after{transform:translateX(20px)}
 .pick{display:flex;gap:10px}.pick label{flex:1;height:46px;border-radius:12px;background:#262626;display:grid;place-items:center;font-size:15px;font-weight:600;cursor:pointer;text-align:center}
 .pick input{display:none}
 #bgName{font-size:13px;color:var(--mut);margin-top:8px}
-.go{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,#000 35%)}
-.go button{display:block;width:100%;max-width:520px;margin:0 auto;height:54px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.go{pointer-events:none;position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,#000 35%)}
+.go button{pointer-events:auto;display:block;width:100%;max-width:520px;margin:0 auto;height:54px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
 /* live */
 #live{background:#111;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #bg,#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover}
@@ -131,7 +136,7 @@ input[type=range]{width:100%;accent-color:#d62976;height:30px}
    <h2>Your profile</h2>
    <div class="pick" style="margin-bottom:14px"><label>Add profile photo<input type="file" id="avIn" accept="image/*"></label><label id="avRm" style="flex:0 0 96px">Remove</label></div>
    <label class="f"><span>Username</span><input type="text" id="user" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"></label>
-   <div class="row"><span>Verified badge</span><label class="sw"><input type="checkbox" id="ver" checked><i></i></label></div>
+   <label class="row"><span>Verified badge</span><span class="sw"><input type="checkbox" id="ver" checked><i></i></span></label>
   </div>
 
   <div class="sec">
@@ -144,9 +149,9 @@ input[type=range]{width:100%;accent-color:#d62976;height:30px}
   <div class="sec">
    <h2>Comment types</h2>
    <div class="chips" id="types"></div>
-   <div class="row" style="margin-top:12px"><span>Celebrity guests drop in</span><label class="sw"><input type="checkbox" id="celeb" checked><i></i></label></div>
-   <div class="row"><span>Gifts and badges</span><label class="sw"><input type="checkbox" id="gifts" checked><i></i></label></div>
-   <div class="row"><span>Fans reply when you comment</span><label class="sw"><input type="checkbox" id="replies" checked><i></i></label></div>
+   <label class="row" style="margin-top:12px"><span>Celebrity guests drop in</span><span class="sw"><input type="checkbox" id="celeb" checked><i></i></span></label>
+   <label class="row"><span>Gifts and badges</span><span class="sw"><input type="checkbox" id="gifts" checked><i></i></span></label>
+   <label class="row"><span>Fans reply when you comment</span><span class="sw"><input type="checkbox" id="replies" checked><i></i></span></label>
   </div>
 
   <div class="sec">
@@ -254,7 +259,13 @@ $('user').value=S.user;$('ver').checked=S.ver;$('max').value=S.max;$('ramp').val
 const drawChips=()=>{const all=Object.keys(TYPES);$('types').innerHTML=`<button class="chip ${S.types.length===all.length?'on':''}" data-t="all">All</button>`+all.map(k=>`<button class="chip ${S.types.includes(k)?'on':''}" data-t="${k}">${TYPES[k].n}</button>`).join('')};
 $('types').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t,all=Object.keys(TYPES);
  if(t==='all')S.types=S.types.length===all.length?['hype']:all.slice();else if(S.types.includes(t)){if(S.types.length>1)S.types=S.types.filter(x=>x!==t)}else S.types.push(t);drawChips();save()});
-for(const id of ['user','ver','max','ramp','spd','celeb','gifts','replies'])$(id).addEventListener('input',()=>{const el=$(id);S[id]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:(el.value.trim().replace(/\s+/g,'')||'yourname');syncOut();paintAv();save()});
+const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+for(const r of document.querySelectorAll('input[type=range]')){fill(r);let sx=0,sy=0,drag=false;
+ const setX=x=>{const b=r.getBoundingClientRect(),f=Math.min(1,Math.max(0,(x-b.left-14)/(b.width-28)));const v=Math.round(+r.min+f*(r.max-r.min));if(+r.value!==v){r.value=v;r.dispatchEvent(new Event('input'))}};
+ r.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;drag=false},{passive:true});
+ r.addEventListener('touchmove',e=>{const t=e.touches[0],dx=Math.abs(t.clientX-sx),dy=Math.abs(t.clientY-sy);if(!drag&&dx>6&&dx>dy)drag=true;if(drag){e.preventDefault();setX(t.clientX)}},{passive:false});
+ r.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(!drag&&Math.abs(t.clientY-sy)<10&&Math.abs(t.clientX-sx)<10){e.preventDefault();setX(t.clientX)}});}
+for(const id of ['user','ver','max','ramp','spd','celeb','gifts','replies'])for(const ev of ['input','change'])$(id).addEventListener(ev,()=>{const el=$(id);S[id]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:(el.value.trim().replace(/\s+/g,'')||'yourname');syncOut();paintAv();save();if(el.type==="range")fill(el)});
 $('avIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);S.avatar=c.toDataURL('image/jpeg',.85);paintAv();save()};img.src=URL.createObjectURL(f)});
 const takeBg=e=>{const f=e.target.files[0];if(!f)return;if(bgURL)URL.revokeObjectURL(bgURL);bgURL=URL.createObjectURL(f);bgIsVid=f.type.startsWith('video');$('bgName').textContent=(bgIsVid?'Video ready: ':'Photo ready: ')+f.name};
 $('camIn').addEventListener('change',takeBg);$('libIn').addEventListener('change',takeBg);
